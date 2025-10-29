@@ -30,7 +30,7 @@ function CoachProfileUpdate({ profileData, onUpdate, onCancel }) {
         .filter(Boolean),
     }
 
-    try{
+    try {
       const res = await fetch('http://localhost:5000/api/profile', {
         method: 'PUT',
         headers: {
@@ -39,16 +39,15 @@ function CoachProfileUpdate({ profileData, onUpdate, onCancel }) {
         body: JSON.stringify(updatedData),
       })
       if (!res.ok) throw new Error('Failed to update profile')
-        const result = await res.json()
-        console.log('Profile updated successfully:', result)
+      const result = await res.json()
+      console.log('Profile updated successfully:', result)
 
-        navigate('/profile/coach') // Redirect to profile page after update
-
-    }catch (error) {
+      onUpdate(updatedData) // Update the UI with new data
+      navigate('/profile/coach') // Redirect to profile page after update
+    } catch (error) {
       console.error('Error updating profile:', error)
       alert('Failed to update profile. Please try again later.')
-    onUpdate(updatedData)
-  }
+    }
   }
 
   return (

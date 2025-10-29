@@ -25,7 +25,6 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
 
         <Route path="/profile/coach" element={<CoachProfile />} />
-        <Route path="/profile/coach" element={<CoachProfile />} />
         <Route path="/profile/client" element={<ClientProfile />} />
         <Route path="/profile/company" element={<CompanyProfile/>} />
         <Route path="/profile/account" element={<Profile />} />

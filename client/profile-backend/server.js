@@ -29,7 +29,7 @@ app.get('/api/health', (req, res) => {
 });
 
 // Profile routes
-const profileRoutes = require('./src/firebase/profileRoutes/profileRoutes'); // update this path if needed
+const profileRoutes = require('../src/firebase/profileRoutes/profileRoutes');
 app.use('/api/profile', profileRoutes);
 
 // Start server
